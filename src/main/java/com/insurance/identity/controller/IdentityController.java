@@ -70,7 +70,8 @@ public class IdentityController {
     public ResponseEntity<Void> logout(
             @Valid @RequestBody LogoutRequest request,
             Authentication authentication
-    ) {
+    )
+    {
         UUID userId = UUID.fromString(authentication.getName());
         refreshTokenService.revokeForUser(userId, request.refreshToken());
         return ResponseEntity.noContent().build();
@@ -78,6 +79,7 @@ public class IdentityController {
 
     @GetMapping("/me")
     public MeResponse me(Authentication authentication) {
+
         UUID userId = UUID.fromString(authentication.getName());
         return identityService.getMe(userId);
     }
