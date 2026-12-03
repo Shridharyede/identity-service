@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: identity-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/identity_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8082
+
+app:
+  firm-service:
+    base-url: http://localhost:8081
+    api-key: dev-firm-api-key-2026-local-only
+
+  frontend-activation-url: http://localhost:3000/activate
+  jwt:
+    issuer: insurance-identity-service
+    access-token-minutes: 10
+    secret: bXktZGV2LW9ubHktaW5zdXJhbmNlLWp3dC1zZWNyZXQta2V5LTIwMjYhISE=
+  refresh-token-days: 14
+  activation-token-minutes: 30
